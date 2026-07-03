@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.so
+.DS_Store
+.idea/
+.vscode/
+
+models/
+outputs/
+*.h5
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.zip
+*.tar.gz

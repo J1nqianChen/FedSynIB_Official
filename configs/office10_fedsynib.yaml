@@ -1,0 +1,93 @@
+general:
+  seed: [888]
+  device: cuda
+  device_id: "0"
+  eval_gap: 1
+  check_step: 200
+  best_model_selection: test
+  local_learning_rate: 0.01
+  learning_rate_decay: true
+  learning_rate_decay_gamma: 0.99
+  times: 1
+  prev: 0
+  save_local_model: false
+  save_path: models
+  default_path: models/office10_fedsynib
+  dp: false
+  dp_sigma: 0
+  swanlab:
+    enabled: false
+    project: FedSynIB
+    run_name: OfficeCaltech10_FedSynIB
+    workspace: ""
+    logdir: ""
+    mode: ""
+
+train:
+  goal: office10_fedsynib
+  dataset_name: Office-Caltech10
+#  dg_path: PFL/dataset/fl_office10
+  dg_path: /mnt/sdc/cjq_data/fl_office10
+  dg_flag: true
+  dg_leave_one: false
+  num_classes: 10
+  num_clients: 4
+  model: alexnet
+  model_str: alexnet
+  algorithm: FedSynIB
+  local_epochs: 10
+  global_rounds: 100
+  batch_size: 50
+  participation_ratio: 1
+  participation_mode: static
+  parallel_train: false
+  disable_client_parallel: true
+  max_parallel: 1
+  save_pkl: true
+
+attack:
+  model_poison: false
+  flag: false
+  ratio: 0
+  name: flip
+  round: -1
+
+defense:
+  flag: false
+  name: no
+
+algo_hyperparam:
+  FedSynIB:
+    beta:
+      value: 0.001
+    gamma:
+      value: 5
+    beta_spec:
+      value: 0.001
+    kappa_spec:
+      value: 0.05
+    spec_kl_warmup_rounds: 10
+    use_shared_aug: true
+    shared_aug_hflip_prob: 0.5
+    shared_aug_crop_ratio: 0.0625
+    shared_aug_color_jitter: 0.05
+    cap_mode: target_kl
+    target_kl: 0.05
+    free_bits: 0.0
+    max_p: 1
+  FedBN:
+    leave_one_reset_bn: false
+  Ditto:
+    lamda:
+      value: 0.1
+    plocal_steps:
+      value: 10
+  FDSE:
+    lmbd:
+      value: 0.1
+    beta:
+      value: 0.1
+    tau:
+      value: 0.5
+    leave_one_adapt_epochs: 1
+    leave_one_adapt_lr: 0.01
